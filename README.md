@@ -21,7 +21,7 @@ To create a production build, run `npm run build`.
 
 ## Deployment Options
 
-To deploy a production build to a PaaS (Platform as a Service), follow these steps provided by https://www.theodinproject.com/lessons/node-path-react-new-cv-application#deploying-a-react-app:
+To deploy a production build to a PaaS (Platform as a Service), follow these steps provided by https://www.theodinproject.com/lessons/node-path-react-new-cv-application#deploying-a-react-app :
 
 ### Netlify
 
@@ -48,4 +48,40 @@ Cloudflare Pages has a similar process and benefits to the other two options: im
 2. Import your project to Cloudflare Pages. Make sure when creating an application that you create with Pages instead of creating a Worker.
 3. Hit “Save and Deploy” and watch it come to life!
 
-### See https://vitejs.dev/guide/static-deploy.html for additional deployment options.
+##### See https://vitejs.dev/guide/static-deploy.html for additional deployment options.
+
+##
+
+### Additional Deployment Configuration for SPA Routing
+
+As noted at the end of https://www.theodinproject.com/lessons/node-path-react-new-shopping-cart :
+
+Depending on what hosting solution you’re using, you may need some additional configuration so that your routing is handled correctly as a single page application (SPA).
+
+### Netlify
+
+You need to add a `_redirects` file to the `public/` directory of your project. Copy the following to redirect all routes to the index page and let `react-router-dom` handle the rest. You can read more about this at the Netlify documentation on redirects.
+
+```
+1| /* /index.html 200
+2|
+```
+
+### Vercel
+
+You need to add a `vercel.json` file at the root of your project and copy the following configuration. Similar to Netlify, this redirects all routes to the index page and lets `react-router-dom handle` the rest. More information can be found here at the Vercel documentation for SPAs and Vite.
+
+```
+1|{
+2|  "rewrites": [
+3|    {
+4|      "source": "/(.*)",
+5|      "destination": "/index.html"
+6|    }
+7|  ]
+8|}
+```
+
+### Cloudflare Pages
+
+As of the time of writing, unlike Netlify and Vercel, no additional steps are required as the default behavior will allow `react-router-dom` to correctly handle redirects for SPAs. You can learn more about this at the Cloudflare documentation on serving pages.
