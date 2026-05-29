@@ -1,4 +1,4 @@
-import "./styles/App.css";
+import "./App.css";
 
 function App() {
   return <main className="app-container">Hello world</main>;
