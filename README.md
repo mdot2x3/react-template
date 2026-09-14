@@ -1,11 +1,12 @@
 # react-template
 
-React template with Vite, Vitest, and React Testing Library
+React template with Vite, Vitest, React Testing Library, and React Router
 
-Vitest + RTL setup guides:
+Vitest + RTL + React Router setup guides:
 
 - https://www.theodinproject.com/lessons/node-path-react-new-introduction-to-react-testing
 - https://www.robinwieruch.de/vitest-react-testing-library/
+- https://www.theodinproject.com/lessons/node-path-react-new-react-router
 
 ## Getting Started
 
@@ -13,7 +14,8 @@ Vitest + RTL setup guides:
 2. Start the development server with `npm run dev`.
 3. Open your browser and navigate to the designated web address assigned to Local, e.g. `➜  Local:   http://localhost:5173/`.
 4. After verifying the default template page loads, open a second terminal in the same project directory and run `npm run test` to confirm React testing with Vitest and RTL works. You are then free to clear out the sample test code inside `App.test.jsx` and add your own tests as you build your application.
-5. Finally, you can clear the sample content code within the App function in `App.jsx`. Code inside `App.css` and `index.css` are default styles that can be modified or added to.
+5. React Router is already set up in `main.jsx` and `routes.jsx`. You can add your own routes and components as needed. The default route is set to the `App` component, and a sample route is set to the `Sample` component. A default error page is also available in the `ErrorPage` component. You can modify these routes, delete them, or add new ones as needed.
+6. Finally, you can clear the sample content code within the return section of the App function in `App.jsx`. Code inside `App.css` and `index.css` are default styles that can be modified or added to.
 
 ## Create a Production Build
 
@@ -52,7 +54,7 @@ Cloudflare Pages has a similar process and benefits to the other two options: im
 
 ##
 
-### Additional Deployment Configuration for SPA Routing
+### Additional Deployment Configuration for single page application (SPA) Routing
 
 As noted at the end of https://www.theodinproject.com/lessons/node-path-react-new-shopping-cart :
 
